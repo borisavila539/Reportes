@@ -12,7 +12,6 @@ import { ComisionesFiltersBar } from './components/ComisionesFiltersBar'
 import { ComisionesOverview } from './components/ComisionesOverview'
 import { ComisionesTable } from './components/ComisionesTable'
 import { comisionesExportTable, type ComisionesContent } from './exportComisiones'
-import s from '../../components/report/report.module.css'
 
 export default function ComisionesPage() {
   return (
@@ -32,7 +31,6 @@ function ComisionesReport() {
       <ComisionesFiltersBar />
       <ComisionesOverview />
       <ComisionesTable />
-      <ComoSeCalcula />
       <ComisionesExportDialog format={exportFormat} onClose={() => setExportFormat(null)} />
     </ComisionesProvider>
   )
@@ -42,21 +40,6 @@ function ComisionesHeader({ onExport }: { onExport: (format: ExportFormat) => vo
   const { filters } = useComisiones().state
   const vendedores = filters.vendedores.length ? filters.vendedores.join(', ') : 'todos los vendedores'
   return <ReportHeader title={REPORT_TITLE} subtitle={`${periodoTexto(filters)} · ${vendedores}`} onExport={onExport} />
-}
-
-function ComoSeCalcula() {
-  return (
-    <p className={s.how}>
-      <b>Cómo se calcula.</b> Reglas del ejercicio: <b>1.</b> “No todos los productos tienen el mismo porcentaje de
-      comisión.” <b>2.</b> “Solo considerar facturas pagadas (crédito y contado) dentro del periodo del 01 al 30 de
-      noviembre” <b>3.</b> “Calcular sobre precio sin impuestos”. <b>Comisión de cada producto</b> = cantidad × precio
-      unitario × su % de comisión; el precio unitario de la factura ya viene sin ISV (el 15 % se suma al pie).{' '}
-      <b>Pago:</b> la factura de contado se paga el día en que se elabora; la de crédito, en la fecha de la nota “PAGADA
-      EL”; si no tiene esa nota, no está pagada y no comisiona. <b>Redondeo:</b> la comisión de cada factura se redondea
-      a 2 decimales; los centavos del redondeo se reparten entre porcentajes y productos para que las vistas por
-      vendedor, factura y producto sumen exactamente lo mismo.
-    </p>
-  )
 }
 
 function ComisionesExportDialog({ format, onClose }: { format: ExportFormat | null; onClose: () => void }) {
