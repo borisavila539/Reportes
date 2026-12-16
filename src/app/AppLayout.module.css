@@ -1,0 +1,83 @@
+.app {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  height: 100%;
+}
+
+.main {
+  overflow-y: auto;
+  height: 100%;
+}
+
+.topbar {
+  display: none;
+}
+
+.scrim {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--side);
+    color: var(--side-ink);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .topbar b {
+    font: 700 16px var(--font-display);
+  }
+  .menuButton {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .menuButton svg {
+    width: 22px;
+    height: 22px;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+  }
+}
+
+.loading {
+  padding: 32px clamp(16px, 3vw, 36px);
+  color: var(--mute);
+  margin: 0;
+}
+
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 60;
+  background: var(--acc);
+  color: var(--acc-ink);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus {
+  top: 12px;
+}
+.main:focus {
+  outline: none;
+}

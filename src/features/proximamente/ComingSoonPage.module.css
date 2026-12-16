@@ -1,0 +1,23 @@
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 36px) 48px;
+}
+
+.box {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  max-width: 760px;
+  margin-top: 18px;
+}
+
+.lead {
+  margin: 0 0 10px;
+}
+
+.box ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--mute);
+}

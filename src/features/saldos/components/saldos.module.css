@@ -1,0 +1,148 @@
+/* Pestañas de la gráfica "Saldo por" */
+.chartHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 4px;
+}
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.tab {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: 600 13px var(--font-text);
+  padding: 6px 10px;
+  min-height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tab[aria-selected='true'] {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(17 24 39 / 0.15);
+}
+
+/* Vista lista en la barra de la tabla */
+.preset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.preset select {
+  height: 40px;
+  width: auto;
+  max-width: 220px;
+}
+
+/* Tabla con celdas más angostas para que quepan los tramos a 1440 px */
+.compact th,
+.compact td {
+  padding-inline: 9px !important;
+}
+
+/* Nombre del cliente que abre su estado de cuenta */
+.cellLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--acc-text);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--acc-text) 35%, transparent);
+  text-underline-offset: 3px;
+}
+.cellLink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Estado de cuenta */
+.docHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.docHead img {
+  height: 54px;
+  width: auto;
+  border-radius: 6px;
+  background: #fff;
+  flex: none;
+}
+.docCompany {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+  letter-spacing: 0.02em;
+}
+.docHead h3 {
+  font: 700 22px/1.15 var(--font-display);
+  margin: 2px 0;
+}
+.docMeta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+.aging {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 14px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.aging div {
+  padding: 10px 12px;
+  border-right: 1px solid var(--line);
+}
+.aging div:last-child {
+  border-right: 0;
+}
+.aging dt {
+  font-size: 12px;
+  color: var(--mute);
+}
+.aging dd {
+  margin: 2px 0 0;
+  font: 700 15px var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.aging .overdue dd {
+  color: var(--danger);
+}
+.docActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .aging {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .aging div {
+    border-bottom: 1px solid var(--line);
+  }
+  .docHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

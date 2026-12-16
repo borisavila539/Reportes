@@ -1,0 +1,200 @@
+@import '@fontsource/red-hat-display/600.css';
+@import '@fontsource/red-hat-display/700.css';
+@import '@fontsource/red-hat-text/400.css';
+@import '@fontsource/red-hat-text/500.css';
+@import '@fontsource/red-hat-text/600.css';
+
+:root {
+  color-scheme: light dark;
+  /* Grafito y verde azulado */
+  --bg: light-dark(#ffffff, #14181c);
+  --panel: light-dark(#ffffff, #181d22);
+  --soft: light-dark(#f3f5f6, #1c2126);
+  --line: light-dark(#e2e6e9, #2a3036);
+  --ink: light-dark(#111827, #e8ecef);
+  --mute: light-dark(#5b6670, #9aa5ae);
+  --side: light-dark(#1f2429, #0d1013);
+  --side-ink: #e8ecef;
+  --side-mute: #9aa5ae;
+  --acc: light-dark(#0f766e, #2bb3a3);
+  --acc-ink: light-dark(#ffffff, #0b1f1c);
+  /* Acento usado como texto (enlaces, cifra principal) */
+  --acc-text: light-dark(#0f766e, #3cc4b3);
+  --bar: light-dark(#3a7ca5, #5aa2cf);
+  --warn: light-dark(#8a5a00, #f2c45a);
+  --warn-bg: light-dark(#fff5dc, #2c2410);
+  --danger: light-dark(#b3261e, #ff8a80);
+  --mark: light-dark(#cdeee8, #1d4a45);
+  --shadow: 0 12px 32px rgb(17 24 39 / 0.2);
+  --font-display: 'Red Hat Display', system-ui, sans-serif;
+  --font-text: 'Red Hat Text', system-ui, sans-serif;
+  --radius: 14px;
+}
+
+/* Tema elegido con el interruptor del menú (sin elegir, sigue al sistema) */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a,
+label,
+select,
+input {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+h1 {
+  font: 700 clamp(28px, 3.2vw, 38px) / 1.05 var(--font-display);
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--acc);
+  flex: none;
+  margin: 0;
+}
+
+mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--mute);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.btn-primary {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--acc-ink);
+}
+.btn-primary:hover:not(:disabled) {
+  border-color: var(--acc);
+  filter: brightness(1.06);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+.btn-link {
+  background: none;
+  border: 0;
+  color: var(--acc-text);
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 6px;
+}
+
+/* Campos de formulario */
+.field {
+  display: grid;
+  gap: 4px;
+  position: relative;
+}
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.control {
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  padding: 0 10px;
+  font-size: 16px;
+  width: 100%;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.check:hover {
+  background: var(--soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

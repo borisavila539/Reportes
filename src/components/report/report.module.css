@@ -1,0 +1,465 @@
+.page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 36px) 48px;
+}
+
+/* Encabezado */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+}
+.titles {
+  flex: 1 1 320px;
+}
+.subtitle {
+  color: var(--mute);
+  margin: 0;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Filtros */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+  margin-bottom: 18px;
+}
+.filters > * {
+  flex: 1 1 150px;
+  max-width: 230px;
+}
+.filters > .reset {
+  flex: none;
+}
+
+/* Indicadores y gráfica */
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 0;
+}
+.kpi {
+  padding: 16px 18px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+/* En la cuadrícula de 2 × 2 junto a una gráfica, el contenido va centrado en la altura */
+.kpis:not(.kpisRow) .kpi {
+  justify-content: center;
+}
+.kpi:nth-child(2n) {
+  border-right: 0;
+}
+.kpi:nth-child(n + 3) {
+  border-bottom: 0;
+}
+.kpi dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.kpi dd {
+  margin: 0;
+  display: contents;
+}
+.kpiValue {
+  font: 700 clamp(24px, 2.6vw, 32px) / 1.15 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+/* Indicadores en una sola fila, a todo el ancho */
+.kpisRow {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+.kpisRow .kpi {
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+.kpisRow .kpi:last-child {
+  border-right: 0;
+}
+.kpi:first-child .kpiValue {
+  color: var(--acc-text);
+}
+.kpiNote {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 16px 18px;
+}
+/* Tarjeta a todo el ancho, con espacio debajo */
+.block {
+  margin-bottom: 18px;
+}
+.card h2 {
+  font: 700 17px var(--font-display);
+  margin: 0 0 2px;
+}
+.hint {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0 0 10px;
+}
+
+.bars {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(90px, 150px) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+.bar:hover {
+  background: var(--soft);
+}
+.barName {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.barTrack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.barFill {
+  display: block;
+  height: 16px;
+  background: var(--bar);
+  border-radius: 0 4px 4px 0;
+  flex: none;
+}
+.barValue {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.barOff .barFill {
+  opacity: 0.28;
+}
+.barOff .barName,
+.barOff .barValue {
+  color: var(--mute);
+}
+
+/* Tabla */
+.tableCard {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.search {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+.search input {
+  padding-left: 38px;
+}
+.search svg {
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  width: 18px;
+  height: 18px;
+  color: var(--mute);
+}
+.count {
+  color: var(--mute);
+  font-size: 14px;
+  margin-left: auto;
+}
+.note {
+  font-size: 13px;
+  color: var(--mute);
+  padding: 8px 16px 0;
+  margin: 0;
+}
+
+.scroll {
+  overflow-x: auto;
+  /* Contiene los textos ocultos (position: absolute) de los encabezados */
+  position: relative;
+}
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  transition: opacity 0.15s;
+}
+.stale {
+  opacity: 0.6;
+}
+.table th,
+.table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  text-align: left;
+}
+.table th {
+  background: var(--soft);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--mute);
+  user-select: none;
+  cursor: grab;
+  touch-action: pan-x;
+}
+.table th[aria-sort] {
+  color: var(--ink);
+}
+.dragging {
+  box-shadow: 0 6px 18px rgb(17 24 39 / 0.25);
+  outline: 2px solid var(--acc);
+  cursor: grabbing;
+}
+.sortButton {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 28px;
+}
+.sortArrow {
+  font-size: 10px;
+  width: 10px;
+}
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+.num .sortButton {
+  flex-direction: row-reverse;
+}
+.table tbody tr:hover td {
+  background: var(--soft);
+}
+.table tfoot td {
+  font-weight: 700;
+  border-bottom: 0;
+  border-top: 2px solid var(--ink);
+}
+.empty {
+  padding: 40px 16px !important;
+  text-align: center !important;
+  color: var(--mute);
+  white-space: normal !important;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.pagerControls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.pagerControls select {
+  height: 40px;
+  width: auto;
+  font-size: 15px;
+}
+.pageButton {
+  min-width: 44px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+  font-size: 18px;
+}
+.pageButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Barras sin filtro (solo informativas) */
+.barStatic {
+  cursor: default;
+}
+.barStatic:hover {
+  background: none;
+}
+
+/* Tabla de columnas fijas, con encabezado agrupado */
+.fixed th {
+  cursor: default;
+  touch-action: auto;
+}
+.fixed th,
+.fixed td {
+  padding-inline: 9px;
+}
+.table th.groupHead {
+  text-align: center;
+  font-size: 12px;
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+.table th.groupGap {
+  background: none;
+  border-bottom: 0;
+}
+.table .sep {
+  border-left: 1px solid var(--line);
+}
+.table td.zero {
+  color: var(--mute);
+}
+.table td.wrap {
+  white-space: normal;
+  min-width: 110px;
+}
+.table td.strong {
+  font-weight: 700;
+}
+
+/* Filtro de casilla dentro de la barra de filtros */
+.filters > .inlineCheck {
+  flex: none;
+  max-width: none;
+}
+.filters > .today {
+  flex: none;
+}
+
+/* Nota de cómo se calcula */
+.how {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 14px 2px 0;
+  max-width: 80ch;
+}
+.how b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Estados de carga y error */
+.state {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 40px 0;
+  color: var(--mute);
+}
+.state h2 {
+  font: 700 20px var(--font-display);
+  margin: 0;
+  color: var(--ink);
+}
+.state p {
+  margin: 0;
+}
+.error h2 {
+  color: var(--danger);
+}
+
+@media (max-width: 1000px) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kpisRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpisRow .kpi:nth-child(2n) {
+    border-right: 0;
+  }
+  .kpisRow .kpi:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 900px) {
+  .filters > * {
+    max-width: none;
+  }
+}
+@media (max-width: 520px) {
+  .kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kpi {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .kpi:nth-child(n + 3) {
+    border-bottom: 1px solid var(--line);
+  }
+  .kpi:last-child {
+    border-bottom: 0;
+  }
+  .kpisRow .kpi {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .kpisRow .kpi:last-child {
+    border-bottom: 0;
+  }
+}
